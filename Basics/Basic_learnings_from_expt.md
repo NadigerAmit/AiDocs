@@ -91,6 +91,13 @@ GPU operations are asynchronous -- Python returns immediately while the GPU is s
 
 In fp16, each parameter uses 2 bytes. 24 GB / 2 bytes = 12 billion parameters. This is a rough estimate; actual usage includes activations, gradients, and optimizer states.
 
+| Term | What people say | What it actually means |
+|------|----------------|------------------------|
+| CUDA | "GPU programming" | NVIDIA's parallel computing platform that allows software to execute computations on NVIDIA GPUs instead of the CPU. |
+| VRAM | "GPU memory" | Video RAM located on the GPU. It is separate from system RAM and often determines the maximum AI model size that can fit into GPU memory. |
+| fp16 | "Half precision" | A 16-bit floating-point data format that uses roughly half the memory of fp32 while usually maintaining similar model accuracy and improving performance. |
+| Tensor Core | "Fast matrix hardware" | Specialized hardware units inside NVIDIA GPUs designed for matrix multiplication and AI workloads, often providing 4x to 8x higher throughput than standard CUDA cores. |
+
 # NVIDIA Driver Recovery on Ubuntu (Secure Boot Compatible)
 
 ## Problem
