@@ -488,30 +488,6 @@ The CUDA Toolkit provides:
 
 ---
 
-## Understanding the `-y` Option
-
-```bash
--y
-```
-
-Automatically answers "Yes" to installation prompts.
-
-Without `-y`:
-
-```text
-Do you want to continue? [Y/n]
-```
-
-With `-y`:
-
-```text
-Installation proceeds automatically.
-```
-
-This is useful for automation and scripts.
-
----
-
 # 3. Verify the CUDA Compiler
 
 ```bash
@@ -700,29 +676,6 @@ Can the operating system talk to the GPU?
 
 ---
 
-# Current Status of SES11
-
-The following command worked:
-
-```bash
-nvcc --version
-```
-
-Output:
-
-```text
-Cuda compilation tools, release 12.4, V12.4.131
-```
-
-This confirms:
-
-✅ CUDA Toolkit installed successfully.
-
-✅ CUDA compiler is available.
-
-✅ CUDA development tools are working.
-
----
 
 However, you previously observed:
 
@@ -763,47 +716,6 @@ This indicates:
 ❌ CUDA Toolkit is installed, but the operating system cannot communicate with the GPU.
 
 ---
-
-# Summary
-
-## Working Components
-
-- Ubuntu Package Manager (`apt`)
-- CUDA Toolkit 12.4
-- CUDA Compiler (`nvcc`)
-- Python Environment
-- PyTorch Installation
-
-## Not Working
-
-- NVIDIA Kernel Driver
-- NVIDIA Kernel Module
-- `nvidia-smi`
-- Direct GPU Communication
-
----
-
-# Recommended Next Steps
-
-Install the complete NVIDIA driver package:
-
-```bash
-sudo apt update
-
-sudo apt install nvidia-driver-580
-```
-
-Reboot the machine:
-
-```bash
-sudo reboot
-```
-
-Verify after reboot:
-
-```bash
-nvidia-smi
-```
 
 Expected result:
 
