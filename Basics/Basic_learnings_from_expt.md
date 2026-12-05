@@ -20,7 +20,7 @@ Virtual environments isolate package versions per project. Without them, upgradi
 
  ### How do you verify that PyTorch can access your GPU?
  Below is program:
- 
+ ```
 import torch
 
 print(torch.__version__)
@@ -29,6 +29,9 @@ print(torch.cuda.device_count())
 
 if torch.cuda.is_available():
     print(torch.cuda.get_device_name(0))
+
+```
+
     
 
-#### torch.cuda.is_available() returns True if PyTorch can access CUDA GPUs. On Apple Silicon, use torch.backends.mps.is_available() for Metal Performance Shaders.
+torch.cuda.is_available() returns True if PyTorch can access CUDA GPUs. On Apple Silicon, use torch.backends.mps.is_available() for Metal Performance Shaders.
