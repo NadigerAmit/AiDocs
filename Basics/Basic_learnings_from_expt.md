@@ -57,7 +57,7 @@ nvidia-smi
 nvidia-smi (NVIDIA System Management Interface) displays GPU utilization, memory usage, temperature, and running processes. It is the standard tool for verifying GPU availability.
 
  ```
-ses11@ses11:~$ nvidia-smi
+$ nvidia-smi
 Sat Dec  5 10:13:22 2026       
 +-----------------------------------------------------------------------------------------+
 | NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
@@ -78,7 +78,7 @@ Sat Dec  5 10:13:22 2026
 |=========================================================================================|
 |  No running processes found                                                             |
 +-----------------------------------------------------------------------------------------+
-ses11@ses11:~$ 
+~$ 
 
  ```
 
