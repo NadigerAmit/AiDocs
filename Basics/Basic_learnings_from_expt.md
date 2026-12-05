@@ -419,3 +419,400 @@ After installing Ubuntu's pre-signed NVIDIA kernel modules and rebooting:
 ✅ Secure Boot remained enabled
 
 ✅ Future kernel updates will automatically receive matching NVIDIA modules
+
+
+# Installing and Verifying the NVIDIA CUDA Toolkit on Ubuntu
+
+This document explains the purpose of each command used to install the NVIDIA CUDA Toolkit and verify that CUDA is working correctly on the system.
+
+---
+
+# 1. Update the Package Repository
+
+```bash
+sudo apt update
+```
+
+## What this command does
+
+The `apt` package manager maintains a local cache containing information about available software packages.
+
+Running:
+
+```bash
+sudo apt update
+```
+
+downloads the latest package information from the configured Ubuntu repositories.
+
+This command:
+
+- Refreshes the package index.
+- Checks for newer versions of installed packages.
+- Ensures the latest package metadata is available before installation.
+
+### Why it is important
+
+Without running `apt update`, Ubuntu might try to install outdated package versions or may be unable to locate newly available packages.
+
+---
+
+# 2. Install the NVIDIA CUDA Toolkit
+
+```bash
+sudo apt install -y nvidia-cuda-toolkit
+```
+
+## What this command does
+
+This command installs the NVIDIA CUDA development toolkit.
+
+The CUDA Toolkit provides:
+
+- CUDA Compiler (`nvcc`)
+- CUDA Runtime Libraries
+- CUDA Header Files
+- CUDA Samples
+- CUDA Debugging Tools
+- CUDA Profiling Tools
+
+### Components commonly installed
+
+| Component | Purpose |
+|------------|-----------|
+| nvcc | CUDA Compiler |
+| CUDA Runtime | Required to execute CUDA applications |
+| CUDA Libraries | Mathematical and GPU acceleration libraries |
+| CUDA Headers | Required for compiling CUDA programs |
+| CUDA Samples | Example GPU programs |
+
+---
+
+## Understanding the `-y` Option
+
+```bash
+-y
+```
+
+Automatically answers "Yes" to installation prompts.
+
+Without `-y`:
+
+```text
+Do you want to continue? [Y/n]
+```
+
+With `-y`:
+
+```text
+Installation proceeds automatically.
+```
+
+This is useful for automation and scripts.
+
+---
+
+# 3. Verify the CUDA Compiler
+
+```bash
+nvcc --version
+```
+
+## What this command does
+
+`nvcc` is the NVIDIA CUDA compiler.
+
+It compiles CUDA programs that execute on NVIDIA GPUs.
+
+Running:
+
+```bash
+nvcc --version
+```
+
+displays:
+
+- Installed CUDA Version
+- Build Information
+- Release Information
+
+---
+
+## Example Output
+
+```text
+nvcc: NVIDIA (R) Cuda compiler driver
+
+Copyright (c) 2005-2024 NVIDIA Corporation
+
+Built on Thu_Mar_28_02:18:24_PDT_2024
+
+Cuda compilation tools, release 12.4, V12.4.131
+
+Build cuda_12.4.r12.4/compiler.34097967_0
+```
+
+---
+
+# Understanding the Output
+
+### CUDA Compiler
+
+```text
+nvcc: NVIDIA (R) Cuda compiler driver
+```
+
+Confirms that the CUDA compiler is installed.
+
+---
+
+### Build Date
+
+```text
+Built on Thu_Mar_28_02:18:24_PDT_2024
+```
+
+Shows when NVIDIA built this compiler release.
+
+---
+
+### CUDA Release
+
+```text
+Cuda compilation tools, release 12.4
+```
+
+Indicates the major CUDA version installed on the system.
+
+In this case:
+
+```text
+CUDA 12.4
+```
+
+---
+
+### Detailed Version
+
+```text
+V12.4.131
+```
+
+Represents the exact CUDA Toolkit version.
+
+---
+
+# What nvcc Verifies
+
+Running:
+
+```bash
+nvcc --version
+```
+
+verifies:
+
+✅ CUDA Toolkit installed
+
+✅ CUDA Compiler installed
+
+✅ CUDA development environment available
+
+✅ CUDA build tools available
+
+---
+
+# What nvcc Does NOT Verify
+
+Even when `nvcc` works correctly, it does NOT guarantee:
+
+- NVIDIA Driver is loaded
+- GPU is detected by the operating system
+- CUDA applications can run successfully
+
+For those checks, use:
+
+```bash
+nvidia-smi
+```
+
+---
+
+# 4. Verify GPU Driver Status
+
+```bash
+nvidia-smi
+```
+
+## What this command does
+
+`nvidia-smi` stands for:
+
+```text
+NVIDIA System Management Interface
+```
+
+It communicates directly with the NVIDIA driver.
+
+---
+
+## What it Reports
+
+- GPU Model
+- Driver Version
+- CUDA Version
+- GPU Utilization
+- VRAM Usage
+- Running GPU Processes
+- Power Consumption
+- Temperature
+
+Example:
+
+```text
++------------------------------------------------+
+| GPU Name            Driver Version CUDA Version|
++------------------------------------------------+
+| Quadro P2000        580.178.04      13.0       |
++------------------------------------------------+
+```
+
+---
+
+# Difference Between nvcc and nvidia-smi
+
+| Command | Purpose |
+|----------|----------|
+| nvcc --version | Verifies CUDA Toolkit installation |
+| nvidia-smi | Verifies NVIDIA Driver and GPU communication |
+
+Think of it this way:
+
+```text
+nvcc
+  ↓
+Can I build CUDA programs?
+
+nvidia-smi
+  ↓
+Can the operating system talk to the GPU?
+```
+
+---
+
+# Current Status of SES11
+
+The following command worked:
+
+```bash
+nvcc --version
+```
+
+Output:
+
+```text
+Cuda compilation tools, release 12.4, V12.4.131
+```
+
+This confirms:
+
+✅ CUDA Toolkit installed successfully.
+
+✅ CUDA compiler is available.
+
+✅ CUDA development tools are working.
+
+---
+
+However, you previously observed:
+
+```bash
+nvidia-smi
+```
+
+returning:
+
+```text
+NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver.
+```
+
+Additional diagnostics showed:
+
+```bash
+lsmod | grep nvidia
+```
+
+returned nothing.
+
+```bash
+modinfo nvidia
+```
+
+returned:
+
+```text
+Module nvidia not found.
+```
+
+This indicates:
+
+❌ NVIDIA kernel driver is not currently loaded.
+
+❌ GPU driver module is missing.
+
+❌ CUDA Toolkit is installed, but the operating system cannot communicate with the GPU.
+
+---
+
+# Summary
+
+## Working Components
+
+- Ubuntu Package Manager (`apt`)
+- CUDA Toolkit 12.4
+- CUDA Compiler (`nvcc`)
+- Python Environment
+- PyTorch Installation
+
+## Not Working
+
+- NVIDIA Kernel Driver
+- NVIDIA Kernel Module
+- `nvidia-smi`
+- Direct GPU Communication
+
+---
+
+# Recommended Next Steps
+
+Install the complete NVIDIA driver package:
+
+```bash
+sudo apt update
+
+sudo apt install nvidia-driver-580
+```
+
+Reboot the machine:
+
+```bash
+sudo reboot
+```
+
+Verify after reboot:
+
+```bash
+nvidia-smi
+```
+
+Expected result:
+
+```text
++------------------------------------------------+
+| NVIDIA-SMI 580.xxxx                            |
+| Driver Version: 580.xxxx                       |
+| CUDA Version: 13.0                             |
++------------------------------------------------+
+```
+
+If this succeeds, the NVIDIA driver, CUDA Toolkit, and GPU acceleration stack will all be functioning correctly.
