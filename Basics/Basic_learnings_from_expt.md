@@ -82,6 +82,15 @@ Sat Dec  5 10:13:22 2026
 
  ```
 
+### When benchmarking GPU vs CPU matrix multiplication, why must you call torch.cuda.synchronize() before measuring GPU time?
+
+To ensure all GPU operations have completed before stopping the timer
+GPU operations are asynchronous -- Python returns immediately while the GPU is still computing. synchronize() blocks until all GPU operations finish, giving accurate timing.
+
+### Using the fp16 rule of thumb, approximately how many parameters can fit in 24 GB of VRAM?
+
+In fp16, each parameter uses 2 bytes. 24 GB / 2 bytes = 12 billion parameters. This is a rough estimate; actual usage includes activations, gradients, and optimizer states.
+
 # NVIDIA Driver Recovery on Ubuntu (Secure Boot Compatible)
 
 ## Problem
